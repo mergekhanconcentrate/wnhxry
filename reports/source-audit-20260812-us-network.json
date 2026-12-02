@@ -1,0 +1,905 @@
+{
+  "catalog": "references/source-catalog.md",
+  "audited_at": "2026-08-12T11:36:31.092592+00:00",
+  "probe_scope": "unauthenticated HTTP reachability only; no JavaScript rendering, quote extraction, or entitlement verification",
+  "counts": {
+    "blocked": 5,
+    "reachable": 82,
+    "unavailable": 11
+  },
+  "checks": [
+    {
+      "url": "https://data-explorer.oecd.org/",
+      "host": "data-explorer.oecd.org",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1266.0,
+      "error_code": null
+    },
+    {
+      "url": "https://data.ecb.europa.eu/",
+      "host": "data.ecb.europa.eu",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1359.0,
+      "error_code": null
+    },
+    {
+      "url": "https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd",
+      "host": "data.krx.co.kr",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2906.0,
+      "error_code": null
+    },
+    {
+      "url": "https://data.worldbank.org/",
+      "host": "data.worldbank.org",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1047.0,
+      "error_code": null
+    },
+    {
+      "url": "https://docs.data.nasdaq.com/docs/api-for-real-time-or-delayed-data-1",
+      "host": "docs.data.nasdaq.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 937.0,
+      "error_code": null
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/main/data/database",
+      "host": "ec.europa.eu",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 735.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+    },
+    {
+      "url": "https://finance.naver.com/sise/sise_group.naver?type=theme",
+      "host": "finance.naver.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2813.0,
+      "error_code": null
+    },
+    {
+      "url": "https://finance.naver.com/sise/sise_group.naver?type=upjong",
+      "host": "finance.naver.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1422.0,
+      "error_code": null
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/world-indices/",
+      "host": "finance.yahoo.com",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 6079.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "_ssl.c:993: The handshake operation timed out"
+    },
+    {
+      "url": "https://finance.yahoo.com/sectors/",
+      "host": "finance.yahoo.com",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 6031.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "_ssl.c:993: The handshake operation timed out"
+    },
+    {
+      "url": "https://finnhub.io/docs/api",
+      "host": "finnhub.io",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1125.0,
+      "error_code": null
+    },
+    {
+      "url": "https://finviz.com/map.ashx?t=sec",
+      "host": "finviz.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 44276,
+      "elapsed_ms": 1594.0,
+      "error_code": null
+    },
+    {
+      "url": "https://fred.stlouisfed.org/",
+      "host": "fred.stlouisfed.org",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 58287,
+      "elapsed_ms": 859.0,
+      "error_code": null
+    },
+    {
+      "url": "https://fred.stlouisfed.org/categories/32263",
+      "host": "fred.stlouisfed.org",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 49849,
+      "elapsed_ms": 844.0,
+      "error_code": null
+    },
+    {
+      "url": "https://global.krx.co.kr/main/main.jsp",
+      "host": "global.krx.co.kr",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1344.0,
+      "error_code": null
+    },
+    {
+      "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+      "host": "indexes.nasdaqomx.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1485.0,
+      "error_code": null
+    },
+    {
+      "url": "https://indexes.nikkei.co.jp/en/nkave",
+      "host": "indexes.nikkei.co.jp",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 36746,
+      "elapsed_ms": 1719.0,
+      "error_code": null
+    },
+    {
+      "url": "https://live.euronext.com/en/products/indices",
+      "host": "live.euronext.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 891.0,
+      "error_code": null
+    },
+    {
+      "url": "https://m.stock.naver.com/domestic/index/KOSDAQ/total",
+      "host": "m.stock.naver.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 54193,
+      "elapsed_ms": 2688.0,
+      "error_code": null
+    },
+    {
+      "url": "https://m.stock.naver.com/domestic/index/KOSPI/total",
+      "host": "m.stock.naver.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 54357,
+      "elapsed_ms": 1484.0,
+      "error_code": null
+    },
+    {
+      "url": "https://massive.com/docs",
+      "host": "massive.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1171.0,
+      "error_code": null
+    },
+    {
+      "url": "https://money.tmx.com/canadian-markets",
+      "host": "money.tmx.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2188.0,
+      "error_code": null
+    },
+    {
+      "url": "https://money.tmx.com/en/quote/%5ETSX",
+      "host": "money.tmx.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1234.0,
+      "error_code": null
+    },
+    {
+      "url": "https://q.10jqka.com.cn/gn/",
+      "host": "q.10jqka.com.cn",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 906.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+    },
+    {
+      "url": "https://q.10jqka.com.cn/thshy/",
+      "host": "q.10jqka.com.cn",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 922.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+    },
+    {
+      "url": "https://q.10jqka.com.cn/zs/",
+      "host": "q.10jqka.com.cn",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 532.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+    },
+    {
+      "url": "https://quote.eastmoney.com/center/gridlist.html#concept_board",
+      "host": "quote.eastmoney.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 23142,
+      "elapsed_ms": 2328.0,
+      "error_code": null
+    },
+    {
+      "url": "https://quote.eastmoney.com/center/gridlist.html#industry_board",
+      "host": "quote.eastmoney.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 23142,
+      "elapsed_ms": 1797.0,
+      "error_code": null
+    },
+    {
+      "url": "https://quote.eastmoney.com/center/gridlist.html#region_board",
+      "host": "quote.eastmoney.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 23142,
+      "elapsed_ms": 2828.0,
+      "error_code": null
+    },
+    {
+      "url": "https://quote.eastmoney.com/center/hszs.html",
+      "host": "quote.eastmoney.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 23143,
+      "elapsed_ms": 890.0,
+      "error_code": null
+    },
+    {
+      "url": "https://quote.eastmoney.com/center/qqzs.html",
+      "host": "quote.eastmoney.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 23143,
+      "elapsed_ms": 1516.0,
+      "error_code": null
+    },
+    {
+      "url": "https://quote.eastmoney.com/stockhotmap/",
+      "host": "quote.eastmoney.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 5148,
+      "elapsed_ms": 2203.0,
+      "error_code": null
+    },
+    {
+      "url": "https://quote.jpx.co.jp/jpxhp/main/index.aspx?F=e_real_index&qcode=151&mode=T",
+      "host": "quote.jpx.co.jp",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 11803,
+      "elapsed_ms": 906.0,
+      "error_code": null
+    },
+    {
+      "url": "https://site.financialmodelingprep.com/developer/docs",
+      "host": "site.financialmodelingprep.com",
+      "status": "blocked",
+      "http_status": 403,
+      "response_bytes": 0,
+      "elapsed_ms": 657.0,
+      "error_code": "HTTP_403"
+    },
+    {
+      "url": "https://taiwanindex.com.tw/en/indexes/t00",
+      "host": "taiwanindex.com.tw",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2078.0,
+      "error_code": null
+    },
+    {
+      "url": "https://twelvedata.com/docs",
+      "host": "twelvedata.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1859.0,
+      "error_code": null
+    },
+    {
+      "url": "https://uk.marketscreener.com/stock-exchange/indexes/",
+      "host": "uk.marketscreener.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1454.0,
+      "error_code": null
+    },
+    {
+      "url": "https://uk.marketscreener.com/stock-exchange/shares/europe/",
+      "host": "uk.marketscreener.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2469.0,
+      "error_code": null
+    },
+    {
+      "url": "https://vip.stock.finance.sina.com.cn/mkt/",
+      "host": "vip.stock.finance.sina.com.cn",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 531.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.aastocks.com/en/stocks/market/index/hk-index.aspx",
+      "host": "www.aastocks.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2000.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.aastocks.com/en/stocks/market/industry/industry-performance.aspx",
+      "host": "www.aastocks.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 3781.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.alphavantage.co/documentation/",
+      "host": "www.alphavantage.co",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1156.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/overview/indices",
+      "host": "www.asx.com.au",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1610.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.b3.com.br/en_us/market-data-and-indices/indices/",
+      "host": "www.b3.com.br",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 41581,
+      "elapsed_ms": 1047.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.bis.org/statistics/full_data_sets.htm",
+      "host": "www.bis.org",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 3922.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.bseindia.com/",
+      "host": "www.bseindia.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 13850,
+      "elapsed_ms": 2500.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.bseindia.com/markets/MarketInfo/MarketWatch.aspx",
+      "host": "www.bseindia.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 13850,
+      "elapsed_ms": 2047.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.bursamalaysia.com/market_information/market_statistic/market_indices",
+      "host": "www.bursamalaysia.com",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 438.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.cboe.com/tradable-products/vix",
+      "host": "www.cboe.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1375.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.cboe.com/tradable-products/vix/vix-futures",
+      "host": "www.cboe.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1344.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.cmegroup.com/market-data.html",
+      "host": "www.cmegroup.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1172.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.cmegroup.com/market-data/market-data-api.html",
+      "host": "www.cmegroup.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2625.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.cmegroup.com/markets/equities.html",
+      "host": "www.cmegroup.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2109.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.dax-indices.com/",
+      "host": "www.dax-indices.com",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 719.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "host": "www.ecb.europa.eu",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 1015.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.eia.gov/opendata/",
+      "host": "www.eia.gov",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1188.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.federalreserve.gov/data.htm",
+      "host": "www.federalreserve.gov",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1172.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities?sc_lang=en",
+      "host": "www.hkex.com.hk",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2641.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.hsi.com.hk/eng/indexes/all-indexes",
+      "host": "www.hsi.com.hk",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 1919,
+      "elapsed_ms": 1016.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.hsi.com.hk/eng/indexes/all-indexes/hscei",
+      "host": "www.hsi.com.hk",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 1919,
+      "elapsed_ms": 2031.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.hsi.com.hk/eng/indexes/all-indexes/hsi",
+      "host": "www.hsi.com.hk",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 1919,
+      "elapsed_ms": 1375.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.hsi.com.hk/eng/indexes/all-indexes/hstech",
+      "host": "www.hsi.com.hk",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 1919,
+      "elapsed_ms": 2812.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.ice.com/fixed-income-data-services/index-solutions/equity-indices/products",
+      "host": "www.ice.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 922.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.idx.co.id/en/market-data/trading-summary/index-summary/",
+      "host": "www.idx.co.id",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1453.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.iea.org/data-and-statistics",
+      "host": "www.iea.org",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1062.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.imf.org/en/Publications/WEO/weo-database/",
+      "host": "www.imf.org",
+      "status": "blocked",
+      "http_status": 403,
+      "response_bytes": 0,
+      "elapsed_ms": 719.0,
+      "error_code": "HTTP_403"
+    },
+    {
+      "url": "https://www.investing.com/indices/major-indices",
+      "host": "www.investing.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2641.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.investing.com/indices/world-indices",
+      "host": "www.investing.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1672.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.jpx.co.jp/english/markets/indices/realvalues/index.html",
+      "host": "www.jpx.co.jp",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 52514,
+      "elapsed_ms": 1343.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.klsescreener.com/v2/markets",
+      "host": "www.klsescreener.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2046.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.lbma.org.uk/prices-and-data",
+      "host": "www.lbma.org.uk",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 3078.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.lme.com/Market-Data",
+      "host": "www.lme.com",
+      "status": "blocked",
+      "http_status": 403,
+      "response_bytes": 0,
+      "elapsed_ms": 906.0,
+      "error_code": "HTTP_403"
+    },
+    {
+      "url": "https://www.londonstockexchange.com/indices",
+      "host": "www.londonstockexchange.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 54995,
+      "elapsed_ms": 1687.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.lseg.com/en/ftse-russell/indices/russell-us",
+      "host": "www.lseg.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 906.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.marketindex.com.au/asx-indices",
+      "host": "www.marketindex.com.au",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1046.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.marketindex.com.au/asx-sectors",
+      "host": "www.marketindex.com.au",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1094.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.moneycontrol.com/markets/sector-analysis",
+      "host": "www.moneycontrol.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 4130,
+      "elapsed_ms": 1766.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.newyorkfed.org/markets",
+      "host": "www.newyorkfed.org",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1094.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.nseindia.com/market-data/live-market-indices",
+      "host": "www.nseindia.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1454.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.oecd.org/en/data.html",
+      "host": "www.oecd.org",
+      "status": "blocked",
+      "http_status": 403,
+      "response_bytes": 0,
+      "elapsed_ms": 625.0,
+      "error_code": "HTTP_403"
+    },
+    {
+      "url": "https://www.set.or.th/en/market/index/set/industry-sector-profile",
+      "host": "www.set.or.th",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 3781.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.set.or.th/en/market/index/set/overview",
+      "host": "www.set.or.th",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2031.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.sgx.com/securities/securities-prices",
+      "host": "www.sgx.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 14859,
+      "elapsed_ms": 938.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.six-group.com/en/products-services/the-swiss-stock-exchange/market-data/indices.html",
+      "host": "www.six-group.com",
+      "status": "unavailable",
+      "http_status": null,
+      "response_bytes": 0,
+      "elapsed_ms": 984.0,
+      "error_code": "NETWORK_ERROR",
+      "error_detail": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
+      "host": "www.spglobal.com",
+      "status": "blocked",
+      "http_status": 403,
+      "response_bytes": 0,
+      "elapsed_ms": 797.0,
+      "error_code": "HTTP_403"
+    },
+    {
+      "url": "https://www.tradingview.com/heatmap/etf/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1984.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/heatmap/stock/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2110.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/indices/quotes-all/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1141.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-australia/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1219.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-brazil/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2109.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-germany/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1219.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-india/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2218.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-indonesia/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 2203.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-singapore/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1844.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-switzerland/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1046.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-united-kingdom/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1047.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.tradingview.com/markets/stocks-usa/sectorandindustry-sector/",
+      "host": "www.tradingview.com",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 65536,
+      "elapsed_ms": 1062.0,
+      "error_code": null
+    },
+    {
+      "url": "https://www.twse.com.tw/en/indices/taiex/",
+      "host": "www.twse.com.tw",
+      "status": "reachable",
+      "http_status": 200,
+      "response_bytes": 40011,
+      "elapsed_ms": 2453.0,
+      "error_code": null
+    }
+  ]
+}

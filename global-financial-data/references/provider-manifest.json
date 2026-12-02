@@ -1,0 +1,814 @@
+{
+  "manifest_version": 2,
+  "last_reviewed": "2026-08-13",
+  "access_policy": {"free_default_required": true, "authorized_upgrades_opt_in": true},
+  "source_classes": [
+    "official_exchange",
+    "official_index_owner",
+    "official_statistical",
+    "official_disclosure",
+    "licensed_vendor",
+    "broker_api",
+    "public_display",
+    "open_source_adapter",
+    "derived"
+  ],
+  "attempt_statuses": [
+    "success",
+    "empty",
+    "stale",
+    "blocked",
+    "denied",
+    "rate_limited",
+    "timeout",
+    "parse_error",
+    "unsupported"
+  ],
+  "capabilities": {
+    "headline_index": {
+      "primary_classes": ["official_exchange", "official_index_owner", "licensed_vendor", "public_display"],
+      "fallback_classes": ["public_display", "official_exchange"],
+      "forbidden_substitutions": ["future", "etf_proxy", "fx_reference"]
+    },
+    "sector_breadth": {
+      "primary_classes": ["official_index_owner", "official_exchange", "public_display", "licensed_vendor", "open_source_adapter"],
+      "fallback_classes": ["public_display", "open_source_adapter", "derived"],
+      "forbidden_substitutions": ["heatmap_visual"]
+    },
+    "market_status": {
+      "primary_classes": ["official_exchange", "official_index_owner"],
+      "fallback_classes": ["public_display"]
+    },
+    "cross_asset_context": {
+      "primary_classes": ["official_exchange", "official_index_owner", "official_statistical", "licensed_vendor", "broker_api", "public_display"],
+      "fallback_classes": ["open_source_adapter", "derived"]
+    },
+    "macro_series": {
+      "primary_classes": ["official_statistical"],
+      "fallback_classes": ["official_statistical"],
+      "forbidden_substitutions": ["analyst_estimate", "market_news", "security_quote"]
+    },
+    "fx_reference": {
+      "primary_classes": ["official_statistical"],
+      "fallback_classes": ["official_statistical"],
+      "forbidden_substitutions": ["future", "etf_proxy", "security_quote"]
+    },
+    "policy_rate": {
+      "primary_classes": ["official_statistical"],
+      "fallback_classes": ["official_statistical"],
+      "forbidden_substitutions": ["yield", "security_quote"]
+    },
+    "constituent_metadata": {
+      "primary_classes": ["official_index_owner", "official_exchange"],
+      "fallback_classes": ["open_source_adapter", "public_display"]
+    },
+    "china_enrichment": {
+      "primary_classes": ["open_source_adapter", "official_exchange"],
+      "fallback_classes": ["public_display", "official_exchange"],
+      "delegated_skill": "a-stock-data"
+    },
+    "security_quote": {
+      "primary_classes": ["official_exchange", "licensed_vendor", "broker_api", "public_display"],
+      "fallback_classes": ["public_display", "official_exchange"],
+      "forbidden_substitutions": ["cash_index", "future", "etf_proxy"]
+    },
+    "market_news": {
+      "primary_classes": ["licensed_vendor", "public_display"],
+      "fallback_classes": ["public_display"],
+      "forbidden_substitutions": ["official_disclosure"]
+    },
+    "filing_disclosure": {
+      "primary_classes": ["official_disclosure", "official_exchange"],
+      "fallback_classes": ["official_disclosure", "official_exchange"],
+      "forbidden_substitutions": ["public_display"]
+    },
+    "financial_statement": {
+      "primary_classes": ["official_disclosure", "official_exchange"],
+      "fallback_classes": ["public_display"],
+      "forbidden_substitutions": ["analyst_estimate", "market_news"]
+    },
+    "analyst_estimate": {
+      "primary_classes": ["licensed_vendor", "broker_api", "public_display"],
+      "fallback_classes": ["public_display"],
+      "forbidden_substitutions": ["official_disclosure"]
+    },
+    "price_bars": {
+      "primary_classes": ["official_exchange", "licensed_vendor", "broker_api", "public_display", "open_source_adapter"],
+      "fallback_classes": ["public_display", "open_source_adapter"],
+      "forbidden_substitutions": ["chart_image", "cash_index", "etf_proxy"]
+    },
+    "technical_indicators": {
+      "primary_classes": ["derived", "licensed_vendor", "broker_api"],
+      "fallback_classes": ["derived"],
+      "free_local_derivation": true,
+      "forbidden_substitutions": ["chart_image", "unlabeled_indicator"]
+    },
+    "quote_depth": {
+      "primary_classes": ["official_exchange", "licensed_vendor", "broker_api", "public_display"],
+      "fallback_classes": ["public_display"],
+      "forbidden_substitutions": ["top_of_book_as_five_levels", "synthetic_depth"]
+    },
+    "security_valuation": {
+      "primary_classes": ["official_exchange", "licensed_vendor", "broker_api", "public_display", "open_source_adapter"],
+      "fallback_classes": ["public_display", "open_source_adapter"],
+      "forbidden_substitutions": ["unlabeled_pe_basis", "unlabeled_pb_basis"]
+    },
+    "etf_quote": {
+      "primary_classes": ["official_exchange", "licensed_vendor", "broker_api", "public_display"],
+      "fallback_classes": ["public_display", "official_exchange"],
+      "forbidden_substitutions": ["cash_index", "etf_proxy_as_index"]
+    },
+    "corporate_action": {
+      "primary_classes": ["official_disclosure", "official_exchange", "licensed_vendor", "broker_api"],
+      "fallback_classes": ["public_display"],
+      "forbidden_substitutions": ["news_headline", "inferred_ex_date"]
+    },
+    "event_signal": {
+      "primary_classes": ["official_disclosure", "official_exchange", "licensed_vendor", "broker_api", "public_display", "derived"],
+      "fallback_classes": ["public_display", "derived"],
+      "forbidden_substitutions": ["causal_price_claim", "provider_money_flow_as_fact"]
+    },
+    "research_document": {
+      "primary_classes": ["official_disclosure", "licensed_vendor", "broker_api", "public_display"],
+      "fallback_classes": ["public_display"],
+      "forbidden_substitutions": ["paywall_bypass", "unattributed_summary"]
+    },
+    "option_chain": {
+      "primary_classes": ["official_exchange", "licensed_vendor", "broker_api", "public_display"],
+      "fallback_classes": ["public_display"],
+      "forbidden_substitutions": ["product_catalog_as_chain", "unlabelled_greeks"]
+    },
+    "source_audit": {
+      "primary_classes": ["official_exchange", "official_index_owner", "official_statistical", "official_disclosure", "licensed_vendor", "broker_api", "public_display", "open_source_adapter"],
+      "fallback_classes": []
+    }
+  },
+  "providers": {
+    "global.tradingview.indices": {
+      "name": "TradingView All Indices",
+      "regions": ["GLOBAL"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "sector_breadth", "market_status", "source_audit"],
+      "health": {"url": "https://www.tradingview.com/markets/indices/quotes-all/", "method": "GET", "expected_status": [200], "content_markers": ["Indices"]}
+    },
+    "global.investing.world-indices": {
+      "name": "Investing.com World Indices",
+      "regions": ["GLOBAL"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "sector_breadth", "market_status", "source_audit"],
+      "health": {"url": "https://www.investing.com/indices/world-indices", "method": "GET", "expected_status": [200], "content_markers": ["World"]}
+    },
+    "global.tradingview.futures": {
+      "name": "TradingView Futures Prices",
+      "regions": ["GLOBAL"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["cross_asset_context", "source_audit"],
+      "health": {"url": "https://www.tradingview.com/markets/futures/quotes-all/", "method": "GET", "expected_status": [200], "content_markers": ["Futures"]}
+    },
+    "global.yahoo-finance": {
+      "name": "Yahoo Finance Public Display",
+      "regions": ["GLOBAL"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["security_quote", "market_news", "financial_statement", "analyst_estimate", "price_bars", "quote_depth", "security_valuation", "etf_quote", "event_signal", "research_document", "option_chain", "source_audit"],
+      "unsupported_regions_by_capability": {"option_chain": ["HK"]},
+      "health": {"url": "https://finance.yahoo.com/quote/AAPL/", "method": "GET", "expected_status": [200], "content_markers": ["Apple"]}
+    },
+    "us.cboe-book-viewer": {
+      "name": "Cboe Book Viewer",
+      "regions": ["US"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["quote_depth", "source_audit"],
+      "health": {"url": "https://www.cboe.com/markets/us/equities/market-statistics/book-viewer/", "method": "GET", "expected_status": [200], "content_markers": ["Book Viewer"]}
+    },
+    "global.investing-security-news": {
+      "name": "Investing.com Securities and News",
+      "regions": ["GLOBAL"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["security_quote", "market_news", "price_bars", "security_valuation", "etf_quote", "source_audit"],
+      "health": {"url": "https://www.investing.com/news/stock-market-news", "method": "GET", "expected_status": [200], "content_markers": ["Stock Market News"]}
+    },
+    "cn.a-stock-data": {
+      "name": "a-stock-data delegated skill",
+      "regions": ["CN"],
+      "source_class": "open_source_adapter",
+      "rights_status": "terms_reviewed",
+      "capture_method": "adapter",
+      "supports": ["china_enrichment", "headline_index", "sector_breadth", "source_audit"],
+      "delegated_skill": "a-stock-data",
+      "health": {"url": "https://github.com/simonlin1212/a-stock-data", "method": "GET", "expected_status": [200], "content_markers": ["a-stock-data"]}
+    },
+    "cn.eastmoney-security": {
+      "name": "Eastmoney Individual Security Display",
+      "regions": ["CN"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["security_quote", "source_audit"],
+      "health": {"url": "https://quote.eastmoney.com/sz000001.html", "method": "GET", "expected_status": [200], "content_markers": ["平安银行"]}
+    },
+    "cn.dapanyuntu": {
+      "name": "Dapan Yuntu A-share Market Map",
+      "regions": ["CN"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "sector_breadth", "source_audit"],
+      "health": {"url": "https://dapanyuntu.com/", "method": "GET", "expected_status": [200], "content_markers": ["大盘云图"]}
+    },
+    "cn.xueqiu-market": {
+      "name": "Xueqiu A-share Market Center",
+      "regions": ["CN"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "sector_breadth", "security_quote", "source_audit"],
+      "health": {"url": "https://xueqiu.com/hq", "method": "GET", "expected_status": [200], "content_markers": ["xueqiu"]}
+    },
+    "cn.cninfo": {
+      "name": "CNINFO Official Disclosure",
+      "regions": ["CN"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "corporate_action", "event_signal", "research_document", "source_audit"],
+      "health": {"url": "https://www.cninfo.com.cn/new/index", "method": "GET", "expected_status": [200], "content_markers": ["最新公告"]}
+    },
+    "cn.sse": {
+      "name": "Shanghai Stock Exchange",
+      "regions": ["CN"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "constituent_metadata", "china_enrichment", "source_audit"],
+      "health": {"url": "https://www.sse.com.cn/", "method": "GET", "expected_status": [200], "content_markers": ["上海证券交易所"]}
+    },
+    "cn.szse": {
+      "name": "Shenzhen Stock Exchange",
+      "regions": ["CN"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "constituent_metadata", "china_enrichment", "source_audit"],
+      "health": {"url": "https://www.szse.cn/", "method": "GET", "expected_status": [200], "content_markers": ["深圳证券交易所"]}
+    },
+    "hk.hsi": {
+      "name": "Hang Seng Indexes",
+      "regions": ["HK"],
+      "source_class": "official_index_owner",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://www.hsi.com.hk/eng/indexes/all-indexes", "method": "GET", "expected_status": [200], "content_markers": ["Hang Seng"]}
+    },
+    "hk.hkexnews": {
+      "name": "HKEXnews Listed Company Publications",
+      "regions": ["HK"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "corporate_action", "event_signal", "research_document", "source_audit"],
+      "health": {"url": "https://www1.hkexnews.hk/listedco/listconews/index/lci.html?lang=en", "method": "GET", "expected_status": [200], "content_markers": ["LATEST LISTED COMPANY INFORMATION"]}
+    },
+    "hk.aastocks-security": {
+      "name": "AASTOCKS Hong Kong Security Display",
+      "regions": ["HK"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["security_quote", "quote_depth", "security_valuation", "etf_quote", "source_audit"],
+      "health": {"url": "https://www.aastocks.com/en/stocks/quote/quick-quote.aspx?symbol=00700", "method": "GET", "expected_status": [200], "content_markers": ["Market Cap"]}
+    },
+    "hk.hkex-stock-options-search": {
+      "name": "HKEX Stock Options Search",
+      "regions": ["HK"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["option_chain", "source_audit"],
+      "health": {"url": "https://www.hkex.com.hk/eng/sorc/options/stock_options_search.aspx", "method": "GET", "expected_status": [200], "content_markers": ["Last Updated"]}
+    },
+    "hk.hkex-omd-c": {
+      "name": "HKEX Orion Market Data Securities Market",
+      "regions": ["HK"],
+      "source_class": "official_exchange",
+      "rights_status": "credentialed",
+      "access_tier": "authorized_upgrade",
+      "capture_method": "documented_api",
+      "supports": ["quote_depth", "source_audit"],
+      "health": {"url": "https://www.hkex.com.hk/Services/Market-Data-Services/Infrastructure/HKEX-Orion-Market-Data-Platform-Securities-Market-OMD-C?sc_lang=en", "method": "GET", "expected_status": [200], "content_markers": ["OMD-C"]}
+    },
+    "hk.hkex-omd-d": {
+      "name": "HKEX Orion Market Data Derivatives Market",
+      "regions": ["HK"],
+      "source_class": "official_exchange",
+      "rights_status": "credentialed",
+      "access_tier": "authorized_upgrade",
+      "capture_method": "documented_api",
+      "supports": ["option_chain", "source_audit"],
+      "health": {"url": "https://www.hkex.com.hk/Services/Market-Data-Services/Infrastructure/HKEX-Orion-Market-Data-Platform-Derivatives-Market-OMD-D?sc_lang=en", "method": "GET", "expected_status": [200], "content_markers": ["OMD-D"]}
+    },
+    "tw.twse": {
+      "name": "Taiwan Stock Exchange",
+      "regions": ["TW"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["market_status", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://www.twse.com.tw/en/indices/taiex/mi-5min-indices.html", "method": "GET", "expected_status": [200], "content_markers": ["TAIEX"]}
+    },
+    "tw.taiwanindex": {
+      "name": "Taiwan Index Plus",
+      "regions": ["TW"],
+      "source_class": "official_index_owner",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "source_audit"],
+      "health": {"url": "https://taiwanindex.com.tw/en/indexes/t00", "method": "GET", "expected_status": [200], "content_markers": ["TAIEX"]}
+    },
+    "us.spdji": {
+      "name": "S&P Dow Jones Indices",
+      "regions": ["US"],
+      "source_class": "official_index_owner",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/", "method": "GET", "expected_status": [200], "content_markers": ["S&P 500"]}
+    },
+    "us.nasdaq-indexes": {
+      "name": "Nasdaq Global Indexes",
+      "regions": ["US"],
+      "source_class": "official_index_owner",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://indexes.nasdaqomx.com/Index/Overview/COMP", "method": "GET", "expected_status": [200], "content_markers": ["Nasdaq"]}
+    },
+    "us.nyse": {
+      "name": "New York Stock Exchange",
+      "regions": ["US"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["market_status", "source_audit"],
+      "health": {"url": "https://www.nyse.com/markets/nyse", "method": "GET", "expected_status": [200], "content_markers": ["NYSE"]}
+    },
+    "us.nasdaq-totalview": {
+      "name": "Nasdaq TotalView Depth",
+      "regions": ["US"],
+      "source_class": "official_exchange",
+      "rights_status": "credentialed",
+      "access_tier": "authorized_upgrade",
+      "capture_method": "documented_api",
+      "supports": ["quote_depth", "source_audit"],
+      "health": {"url": "https://www.nasdaq.com/solutions/data/equities/nasdaq-totalview", "method": "GET", "expected_status": [200], "content_markers": ["TotalView"]}
+    },
+    "us.cme-equities": {
+      "name": "CME Equity Index Futures",
+      "regions": ["US"],
+      "source_class": "official_exchange",
+      "rights_status": "credentialed",
+      "capture_method": "rendered_table",
+      "supports": ["source_audit"],
+      "health": {"url": "https://www.cmegroup.com/markets/equities.html", "method": "GET", "expected_status": [200], "content_markers": ["Equity"]}
+    },
+    "us.cboe-vix": {
+      "name": "Cboe VIX",
+      "regions": ["US"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["cross_asset_context", "source_audit"],
+      "health": {"url": "https://www.cboe.com/tradable-products/vix/", "method": "GET", "expected_status": [200], "content_markers": ["VIX"]}
+    },
+    "us.fred": {
+      "name": "Federal Reserve Economic Data",
+      "regions": ["US", "GLOBAL"],
+      "source_class": "official_statistical",
+      "rights_status": "terms_reviewed",
+      "capture_method": "documented_api",
+      "supports": ["cross_asset_context", "macro_series", "policy_rate", "source_audit"],
+      "health": {"url": "https://fred.stlouisfed.org/series/DTWEXBGS", "method": "GET", "expected_status": [200], "content_markers": ["Nominal Broad U.S. Dollar Index"]}
+    },
+    "eu.ecb-data": {
+      "name": "European Central Bank Data Portal",
+      "regions": ["EU", "GLOBAL"],
+      "source_class": "official_statistical",
+      "rights_status": "terms_reviewed",
+      "capture_method": "documented_api",
+      "supports": ["cross_asset_context", "macro_series", "fx_reference", "policy_rate", "source_audit"],
+      "health": {"url": "https://data.ecb.europa.eu/", "method": "GET", "expected_status": [200], "content_markers": ["ECB"]}
+    },
+    "global.world-bank": {
+      "name": "World Bank Open Data",
+      "regions": ["GLOBAL"],
+      "source_class": "official_statistical",
+      "rights_status": "terms_reviewed",
+      "capture_method": "documented_api",
+      "supports": ["cross_asset_context", "macro_series", "source_audit"],
+      "health": {"url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG", "method": "GET", "expected_status": [200], "content_markers": ["GDP growth"]}
+    },
+    "global.imf-datamapper": {
+      "name": "IMF DataMapper",
+      "regions": ["GLOBAL"],
+      "source_class": "official_statistical",
+      "rights_status": "terms_reviewed",
+      "capture_method": "rendered_table",
+      "supports": ["cross_asset_context", "macro_series", "source_audit"],
+      "health": {"url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/OEMDC/ADVEC/WEOWORLD", "method": "GET", "expected_status": [200], "content_markers": ["NGDP_RPCH"]}
+    },
+    "global.bis-fx": {
+      "name": "BIS Bilateral Exchange Rates",
+      "regions": ["GLOBAL"],
+      "source_class": "official_statistical",
+      "rights_status": "terms_reviewed",
+      "capture_method": "official_download",
+      "supports": ["cross_asset_context", "fx_reference", "source_audit"],
+      "health": {"url": "https://data.bis.org/topics/XRU", "method": "GET", "expected_status": [200], "content_markers": ["Bilateral exchange rates"]}
+    },
+    "global.bis-policy": {
+      "name": "BIS Central Bank Policy Rates",
+      "regions": ["GLOBAL"],
+      "source_class": "official_statistical",
+      "rights_status": "terms_reviewed",
+      "capture_method": "official_download",
+      "supports": ["cross_asset_context", "policy_rate", "source_audit"],
+      "health": {"url": "https://www.bis.org/statistics/cbpol.htm", "method": "GET", "expected_status": [200], "content_markers": ["Central bank policy rates"]}
+    },
+    "eu.euronext": {
+      "name": "Euronext Indices",
+      "regions": ["EU"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "source_audit"],
+      "health": {"url": "https://live.euronext.com/en/products/indices", "method": "GET", "expected_status": [200], "content_markers": ["Indices"]}
+    },
+    "uk.lse": {
+      "name": "London Stock Exchange Indices",
+      "regions": ["UK"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "source_audit"],
+      "health": {"url": "https://www.londonstockexchange.com/indices?tab=ftse-indices", "method": "GET", "expected_status": [200], "content_markers": ["FTSE"]}
+    },
+    "jp.jpx": {
+      "name": "Japan Exchange Group",
+      "regions": ["JP"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://www.jpx.co.jp/english/markets/indices/realvalues/index.html", "method": "GET", "expected_status": [200], "content_markers": ["TOPIX"]}
+    },
+    "jp.nikkei": {
+      "name": "Nikkei Indexes",
+      "regions": ["JP"],
+      "source_class": "official_index_owner",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://indexes.nikkei.co.jp/en/nkave", "method": "GET", "expected_status": [200], "content_markers": ["Nikkei"]}
+    },
+    "jp.edinet": {
+      "name": "EDINET Japan Financial Services Agency",
+      "regions": ["JP"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "source_audit"],
+      "health": {"url": "https://disclosure2.edinet-fsa.go.jp/", "method": "GET", "expected_status": [200], "content_markers": ["EDINET"]}
+    },
+    "kr.krx": {
+      "name": "Korea Exchange Data",
+      "regions": ["KR"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd", "method": "GET", "expected_status": [200], "content_markers": ["KRX"]}
+    },
+    "kr.naver": {
+      "name": "Naver Finance Indices",
+      "regions": ["KR"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "sector_breadth", "market_status", "security_quote", "source_audit"],
+      "health": {"url": "https://m.stock.naver.com/domestic/index/KOSPI/total", "method": "GET", "expected_status": [200], "content_markers": ["KOSPI"]}
+    },
+    "kr.dart": {
+      "name": "DART Korea Corporate Filings",
+      "regions": ["KR"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "source_audit"],
+      "health": {"url": "https://englishdart.fss.or.kr/", "method": "GET", "expected_status": [200], "content_markers": ["Latest Disclosure"]}
+    },
+    "in.nse": {
+      "name": "National Stock Exchange of India",
+      "regions": ["IN"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "sector_breadth", "source_audit"],
+      "health": {"url": "https://www.nseindia.com/market-data/live-market-indices", "method": "GET", "expected_status": [200], "content_markers": ["NIFTY"]}
+    },
+    "in.bse": {
+      "name": "BSE India",
+      "regions": ["IN"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "filing_disclosure", "source_audit"],
+      "health": {"url": "https://www.bseindia.com/", "method": "GET", "expected_status": [200], "content_markers": ["BSE"]}
+    },
+    "in.bse-announcements": {
+      "name": "BSE Corporate Announcements",
+      "regions": ["IN"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "source_audit"],
+      "health": {"url": "https://www.bseindia.com/corporates/ann", "method": "GET", "expected_status": [200], "content_markers": ["Announcements"]}
+    },
+    "au.asx": {
+      "name": "Australian Securities Exchange",
+      "regions": ["AU"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "filing_disclosure", "source_audit"],
+      "health": {"url": "https://www.asx.com.au/markets/trade-our-cash-market/overview/indices", "method": "GET", "expected_status": [200], "content_markers": ["S&P/ASX"]}
+    },
+    "au.marketindex": {
+      "name": "Market Index Australia",
+      "regions": ["AU"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "sector_breadth", "source_audit"],
+      "health": {"url": "https://www.marketindex.com.au/asx-indices", "method": "GET", "expected_status": [200], "content_markers": ["ASX"]}
+    },
+    "au.asx-announcements": {
+      "name": "ASX Market Announcements",
+      "regions": ["AU"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "source_audit"],
+      "health": {"url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements", "method": "GET", "expected_status": [200], "content_markers": ["announcements"]}
+    },
+    "sg.sgx": {
+      "name": "Singapore Exchange",
+      "regions": ["SG"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "security_quote", "source_audit"],
+      "health": {"url": "https://www.sgx.com/stock-exchange/securities-prices", "method": "GET", "expected_status": [200], "content_markers": ["SGX"]}
+    },
+    "th.set": {
+      "name": "Stock Exchange of Thailand",
+      "regions": ["TH"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "sector_breadth", "source_audit"],
+      "health": {"url": "https://www.set.or.th/en/market/index/set/overview", "method": "GET", "expected_status": [200], "content_markers": ["SET"]}
+    },
+    "my.bursa": {
+      "name": "Bursa Malaysia",
+      "regions": ["MY"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "source_audit"],
+      "health": {"url": "https://www.bursamalaysia.com/bm/market_information/market_data_overview", "method": "GET", "expected_status": [200], "content_markers": ["FBMKLCI"]}
+    },
+    "my.investing-klci": {
+      "name": "Investing.com FTSE Malaysia KLCI",
+      "regions": ["MY"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "source_audit"],
+      "health": {"url": "https://www.investing.com/indices/ftse-malaysia-klci", "method": "GET", "expected_status": [200], "content_markers": ["Malaysia"]}
+    },
+    "id.idx": {
+      "name": "Indonesia Stock Exchange",
+      "regions": ["ID"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "source_audit"],
+      "health": {"url": "https://www.idx.co.id/en/market-data/trading-summary/index-summary/", "method": "GET", "expected_status": [200], "content_markers": ["IDX"]}
+    },
+    "id.investing-jkse": {
+      "name": "Investing.com IDX Composite",
+      "regions": ["ID"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "source_audit"],
+      "health": {"url": "https://www.investing.com/indices/idx-composite", "method": "GET", "expected_status": [200], "content_markers": ["Jakarta"]}
+    },
+    "ca.tmx": {
+      "name": "TMX Money",
+      "regions": ["CA"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "sector_breadth", "source_audit"],
+      "health": {"url": "https://money.tmx.com/en/quote/%5ETSX", "method": "GET", "expected_status": [200], "content_markers": ["TMX"]}
+    },
+    "ca.sedarplus": {
+      "name": "SEDAR+ Canadian Public Disclosure",
+      "regions": ["CA"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "source_audit"],
+      "health": {"url": "https://www.sedarplus.ca/", "method": "GET", "expected_status": [200], "content_markers": ["Search SEDAR+"]}
+    },
+    "br.b3": {
+      "name": "B3 Indices",
+      "regions": ["BR"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "constituent_metadata", "source_audit"],
+      "health": {"url": "https://www.b3.com.br/en_us/market-data-and-indices/indices/", "method": "GET", "expected_status": [200], "content_markers": ["Indices"]}
+    },
+    "br.investing-bovespa": {
+      "name": "Investing.com Bovespa",
+      "regions": ["BR"],
+      "source_class": "public_display",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "source_audit"],
+      "health": {"url": "https://www.investing.com/indices/bovespa", "method": "GET", "expected_status": [200], "content_markers": ["Bovespa"]}
+    },
+    "de.deutsche-boerse": {
+      "name": "Deutsche Börse DAX",
+      "regions": ["DE"],
+      "source_class": "official_exchange",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["headline_index", "market_status", "source_audit"],
+      "health": {"url": "https://live.deutsche-boerse.com/index/dax?mic=XETR", "method": "GET", "expected_status": [200], "content_markers": ["DAX"]}
+    },
+    "us.sec-edgar": {
+      "name": "SEC EDGAR",
+      "regions": ["US"],
+      "source_class": "official_disclosure",
+      "rights_status": "public_display_only",
+      "capture_method": "rendered_table",
+      "supports": ["filing_disclosure", "financial_statement", "corporate_action", "event_signal", "research_document", "source_audit"],
+      "health": {"url": "https://www.sec.gov/edgar/browse/?CIK=320193&owner=exclude", "method": "GET", "expected_status": [200], "content_markers": ["Apple"]}
+    }
+  },
+  "regional_adapters": {
+    "greater-china": {
+      "regions": ["CN", "HK", "TW"],
+      "capabilities": {
+        "headline_index": {"primary": ["cn.sse", "hk.hsi", "tw.taiwanindex"], "fallback": ["cn.dapanyuntu", "cn.xueqiu-market", "global.tradingview.indices", "global.investing.world-indices"]},
+        "sector_breadth": {"primary": ["cn.a-stock-data"], "fallback": ["cn.xueqiu-market", "cn.dapanyuntu"]},
+        "market_status": {"primary": ["cn.sse", "cn.szse", "tw.twse"], "fallback": ["global.tradingview.indices"]},
+        "constituent_metadata": {"primary": ["cn.sse", "hk.hsi", "tw.twse"], "fallback": []},
+        "china_enrichment": {"primary": ["cn.a-stock-data"], "fallback": ["cn.sse", "cn.szse"]},
+        "security_quote": {"primary": ["cn.eastmoney-security", "hk.aastocks-security"], "fallback": ["cn.xueqiu-market", "global.yahoo-finance", "global.investing-security-news"]},
+        "market_news": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "filing_disclosure": {"primary": ["cn.cninfo", "hk.hkexnews"], "fallback": []},
+        "financial_statement": {"primary": ["cn.cninfo", "hk.hkexnews"], "fallback": ["global.yahoo-finance"]},
+        "analyst_estimate": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "price_bars": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "technical_indicators": {"primary": [], "fallback": []},
+        "quote_depth": {"primary": ["global.yahoo-finance", "hk.aastocks-security"], "fallback": [], "authorized_upgrade": ["hk.hkex-omd-c"]},
+        "security_valuation": {"primary": ["hk.aastocks-security", "global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "etf_quote": {"primary": ["hk.aastocks-security", "global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "corporate_action": {"primary": ["hk.hkexnews"], "fallback": []},
+        "event_signal": {"primary": ["hk.hkexnews"], "fallback": ["global.yahoo-finance"]},
+        "research_document": {"primary": ["hk.hkexnews"], "fallback": ["global.yahoo-finance"]},
+        "option_chain": {"primary": ["hk.hkex-stock-options-search"], "fallback": [], "authorized_upgrade": ["hk.hkex-omd-d"]},
+        "source_audit": {"primary": ["cn.a-stock-data", "cn.sse", "cn.szse", "cn.dapanyuntu", "cn.xueqiu-market", "hk.hsi", "tw.twse"], "fallback": []}
+      }
+    },
+    "north-america": {
+      "regions": ["US", "CA"],
+      "capabilities": {
+        "headline_index": {"primary": ["us.spdji", "us.nasdaq-indexes", "ca.tmx"], "fallback": ["global.tradingview.indices", "global.investing.world-indices"]},
+        "sector_breadth": {"primary": ["global.tradingview.indices", "ca.tmx"], "fallback": ["global.investing.world-indices"]},
+        "market_status": {"primary": ["us.nyse"], "fallback": ["global.tradingview.indices"]},
+        "cross_asset_context": {"primary": ["us.fred", "us.cboe-vix", "global.tradingview.futures"], "fallback": []},
+        "macro_series": {"primary": ["us.fred"], "fallback": ["global.world-bank", "global.imf-datamapper"]},
+        "fx_reference": {"primary": ["global.bis-fx"], "fallback": ["eu.ecb-data"]},
+        "policy_rate": {"primary": ["us.fred"], "fallback": ["global.bis-policy"]},
+        "constituent_metadata": {"primary": ["us.spdji", "us.nasdaq-indexes"], "fallback": []},
+        "security_quote": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "market_news": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "filing_disclosure": {"primary": ["us.sec-edgar", "ca.sedarplus"], "fallback": []},
+        "financial_statement": {"primary": ["us.sec-edgar", "ca.sedarplus"], "fallback": ["global.yahoo-finance"]},
+        "analyst_estimate": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "price_bars": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "technical_indicators": {"primary": [], "fallback": []},
+        "quote_depth": {"primary": ["us.cboe-book-viewer", "global.yahoo-finance"], "fallback": [], "authorized_upgrade": ["us.nasdaq-totalview"]},
+        "security_valuation": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "etf_quote": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "corporate_action": {"primary": ["us.sec-edgar"], "fallback": []},
+        "event_signal": {"primary": ["us.sec-edgar"], "fallback": ["global.yahoo-finance"]},
+        "research_document": {"primary": ["us.sec-edgar"], "fallback": ["global.yahoo-finance"]},
+        "option_chain": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "source_audit": {"primary": ["us.spdji", "us.nasdaq-indexes", "us.fred", "us.cboe-vix", "ca.tmx"], "fallback": []}
+      }
+    },
+    "europe": {
+      "regions": ["EU", "UK", "DE", "CH"],
+      "capabilities": {
+        "headline_index": {"primary": ["de.deutsche-boerse", "eu.euronext", "uk.lse"], "fallback": ["global.tradingview.indices", "global.investing.world-indices"]},
+        "market_status": {"primary": ["de.deutsche-boerse", "eu.euronext", "uk.lse"], "fallback": ["global.tradingview.indices"]},
+        "cross_asset_context": {"primary": ["eu.ecb-data"], "fallback": []},
+        "macro_series": {"primary": ["eu.ecb-data"], "fallback": ["global.world-bank", "global.imf-datamapper"]},
+        "fx_reference": {"primary": ["eu.ecb-data"], "fallback": ["global.bis-fx"]},
+        "policy_rate": {"primary": ["eu.ecb-data"], "fallback": ["global.bis-policy"]},
+        "security_quote": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "market_news": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "financial_statement": {"primary": [], "fallback": ["global.yahoo-finance"]},
+        "analyst_estimate": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "source_audit": {"primary": ["eu.euronext", "uk.lse", "eu.ecb-data"], "fallback": []}
+      }
+    },
+    "japan-korea": {
+      "regions": ["JP", "KR"],
+      "capabilities": {
+        "headline_index": {"primary": ["jp.jpx", "jp.nikkei", "kr.krx"], "fallback": ["kr.naver", "global.tradingview.indices"]},
+        "sector_breadth": {"primary": ["kr.naver"], "fallback": ["global.tradingview.indices"]},
+        "market_status": {"primary": ["jp.jpx", "kr.krx"], "fallback": ["kr.naver"]},
+        "constituent_metadata": {"primary": ["jp.jpx", "jp.nikkei", "kr.krx"], "fallback": []},
+        "security_quote": {"primary": ["kr.naver", "global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "market_news": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "filing_disclosure": {"primary": ["jp.edinet", "kr.dart"], "fallback": []},
+        "financial_statement": {"primary": ["jp.edinet", "kr.dart"], "fallback": ["global.yahoo-finance"]},
+        "analyst_estimate": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "source_audit": {"primary": ["jp.jpx", "jp.nikkei", "kr.krx", "kr.naver"], "fallback": []}
+      }
+    },
+    "south-asia-asean": {
+      "regions": ["IN", "SG", "TH", "MY", "ID"],
+      "capabilities": {
+        "headline_index": {"primary": ["in.nse", "in.bse", "sg.sgx", "th.set", "my.investing-klci", "id.investing-jkse"], "fallback": ["my.bursa", "id.idx", "global.tradingview.indices", "global.investing.world-indices"]},
+        "sector_breadth": {"primary": ["in.nse", "th.set"], "fallback": ["global.tradingview.indices"]},
+        "market_status": {"primary": ["in.nse", "in.bse", "sg.sgx", "th.set", "my.bursa", "id.idx"], "fallback": ["global.tradingview.indices"]},
+        "security_quote": {"primary": ["sg.sgx", "global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "market_news": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "filing_disclosure": {"primary": ["in.bse-announcements"], "fallback": []},
+        "financial_statement": {"primary": ["in.bse-announcements"], "fallback": ["global.yahoo-finance"]},
+        "analyst_estimate": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "source_audit": {"primary": ["in.nse", "in.bse", "sg.sgx", "th.set", "my.bursa", "id.idx"], "fallback": []}
+      }
+    },
+    "australasia-latam": {
+      "regions": ["AU", "BR"],
+      "capabilities": {
+        "headline_index": {"primary": ["au.marketindex", "br.investing-bovespa"], "fallback": ["au.asx", "br.b3", "global.tradingview.indices", "global.investing.world-indices"]},
+        "market_status": {"primary": ["au.asx", "br.b3"], "fallback": ["global.tradingview.indices"]},
+        "constituent_metadata": {"primary": ["br.b3"], "fallback": []},
+        "security_quote": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "market_news": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "filing_disclosure": {"primary": ["au.asx-announcements"], "fallback": []},
+        "financial_statement": {"primary": ["au.asx-announcements"], "fallback": ["global.yahoo-finance"]},
+        "analyst_estimate": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "source_audit": {"primary": ["au.asx", "br.b3"], "fallback": []}
+      }
+    },
+    "global-cross-asset": {
+      "regions": ["GLOBAL"],
+      "capabilities": {
+        "headline_index": {"primary": ["global.tradingview.indices"], "fallback": ["global.investing.world-indices"]},
+        "sector_breadth": {"primary": ["global.tradingview.indices"], "fallback": ["global.investing.world-indices"]},
+        "cross_asset_context": {"primary": ["us.fred", "eu.ecb-data", "global.world-bank", "global.imf-datamapper", "global.bis-fx", "global.bis-policy", "us.cboe-vix", "global.tradingview.futures"], "fallback": []},
+        "macro_series": {"primary": ["global.world-bank", "global.imf-datamapper", "us.fred", "eu.ecb-data"], "fallback": []},
+        "fx_reference": {"primary": ["global.bis-fx", "eu.ecb-data"], "fallback": []},
+        "policy_rate": {"primary": ["global.bis-policy", "eu.ecb-data", "us.fred"], "fallback": []},
+        "security_quote": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "market_news": {"primary": ["global.yahoo-finance"], "fallback": ["global.investing-security-news"]},
+        "financial_statement": {"primary": [], "fallback": ["global.yahoo-finance"]},
+        "analyst_estimate": {"primary": ["global.yahoo-finance"], "fallback": []},
+        "source_audit": {"primary": ["global.tradingview.indices", "global.investing.world-indices", "us.fred", "eu.ecb-data", "global.world-bank", "global.imf-datamapper", "global.bis-fx", "global.bis-policy"], "fallback": []}
+      }
+    }
+  }
+}

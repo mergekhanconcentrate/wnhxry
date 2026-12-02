@@ -1,0 +1,15 @@
+.release-test/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Regenerable release and local task history.
+dist/
+archive/
+work/
+handoff/
+
+# Local deliverables, including blog drafts supplied to the project owner.
+deliverables/

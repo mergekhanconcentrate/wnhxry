@@ -1,0 +1,5 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "Global Financial Data"
+  short_description: "Route and validate global market, events, options, macro, and FX data"
+  default_prompt: "Use $global-financial-data to route, collect, validate, and analyze global indices, sectors, macro series, reference FX, policy rates, security quotes, K-line/OHLCV bars, MA indicators, top-of-book or entitled depth, PE/PB/market-cap valuation, ETF quotes, corporate actions, event signals, research documents, US/HK option chains, news, official disclosures, financial statements, and analyst estimates. Start every capability with its free default and return paid or account-entitled sources only as explicit user-authorized upgrades; coordinate a-stock-data once when China-specialist fields are in scope."
